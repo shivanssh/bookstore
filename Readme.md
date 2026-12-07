@@ -11,6 +11,7 @@ an online bookstore.
 - Create new book entry.
 - Request validation using Zod.
 - Duplicate ISBN validation.
+- Rate Limiter + Helmet +CORS.
 - Centralized error/non-found handling.
 - Interactive API documentation using Swagger UI.
 

@@ -1,4 +1,4 @@
-import { CreateBook } from '#/modules/books/helper/book.types.js';
+import { CreateBook, Pagination } from '#/modules/books/helper/book.types.js';
 import { BookRepository } from '#/modules/books/repositories/book.repository.js';
 import {
   BookNotFoundError,
@@ -6,7 +6,13 @@ import {
 } from '#/modules/books/helper/book.errors.js';
 
 export const createBookService = (bookRepository: BookRepository) => {
-  const getAllBooks = () => bookRepository.findAll();
+  const getAllBooks = (q: string, pagination: Pagination) => {
+    if (!q) {
+      return bookRepository.findAll(pagination);
+    }
+
+    return bookRepository.findByFilter(q);
+  };
 
   const getBookById = (id: string) => {
     const book = bookRepository.findById(id);

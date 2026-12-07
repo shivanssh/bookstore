@@ -1,13 +1,23 @@
 import { RequestHandler } from 'express';
 
-import { CreateBook } from '#/modules/books/helper/book.types.js';
+import { CreateBook, Pagination } from '#/modules/books/helper/book.types.js';
 import { createBookService } from '#/modules/books/services/book.service.js';
 
 type BookService = ReturnType<typeof createBookService>;
 
 export const createBookController = (bookService: BookService) => {
-  const getAllBooks: RequestHandler = (_req, res) => {
-    const books = bookService.getAllBooks();
+  const getAllBooks: RequestHandler = (req, res) => {
+    const { q } = req.query;
+
+    const page = Number(req.query?.page || 1);
+    const limit = Number(req.query?.limit || 2);
+
+    const pagination: Pagination = {
+      page,
+      limit,
+    };
+
+    const books = bookService.getAllBooks(q as string, pagination);
 
     res.status(200).json({
       success: true,

@@ -16,3 +16,7 @@ export interface CreateBook {
   isbn: string;
   description?: string;
 }
+export interface Pagination {
+  page: number;
+  limit: number;
+}
